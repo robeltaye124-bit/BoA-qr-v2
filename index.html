@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f39a08"><title>BoaMobile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="device">
+  <main id="app">
+    <section class="screen active login-screen" id="login">
+      <div class="login-orange"><div class="login-brand"><img class="login-mark" src="boa-logo-white.png" alt="Bank of Abyssinia logo"><div class="login-brand-names"><b>አቢሲኒያ ባንክ</b><b>Bank of Abyssinia</b></div></div></div>
+      <div class="login-panel">
+        <div class="login-welcome"><span>Welcome back</span><b>Abel</b><span class="language">◎ &nbsp; English⌄</span></div>
+        <p class="pin-label">Enter PIN</p>
+        <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="pin-error" id="pinError" aria-live="polite"></p>
+        <div class="login-loading" id="loginLoading" aria-label="Logging in" role="status" hidden></div>
+        <div class="keypad" id="keypad">
+          <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+          <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+          <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+          <button data-action="delete" aria-label="Delete last PIN digit"><svg class="pin-delete-icon" viewBox="0 0 44 32" aria-hidden="true"><path d="M15 2H37Q42 2 42 7V25Q42 30 37 30H15L2 16Z"/><path d="m23 10 9 12m0-12-9 12"/></svg></button><button data-digit="0">0</button><button data-action="submit" class="pin-submit" aria-label="Continue"><svg class="pin-submit-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></button>
+        </div>
+        <div class="login-shortcuts">
+          <button type="button" data-shortcut="Locate Us"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s10-10.2 10-17A10 10 0 1 0 6 12c0 6.8 10 17 10 17Z"/><circle cx="16" cy="12" r="3.5"/></svg><small>Locate Us</small></button>
+          <button type="button" data-shortcut="Exchange Rate"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 11A11 11 0 0 0 7 7L4 10m0-6v6h6"/><path d="M6 21a11 11 0 0 0 19 4l3-3m0 6v-6h-6"/><path d="M18.5 10.5c-.7-1-1.7-1.5-3-1.5-1.8 0-3 1-3 2.4 0 3.8 7.5 1.5 7.5 5.7 0 1.7-1.5 2.9-3.7 2.9-1.6 0-3-.6-3.8-1.8M16 7v18"/></svg><small>Exchange Rate</small></button>
+          <button type="button" data-shortcut="Verify Receipt"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8"/><rect x="11" y="11" width="10" height="10" rx="1"/><path d="M14 14h4v4h-4zM4 16h4m16 0h4M16 4v4m0 16v4"/></svg><small>Verify Receipt</small></button>
+          <button type="button" data-shortcut="Support"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17v-3a11 11 0 0 1 22 0v3M5 17H3v6h6v-6H5Zm22 0h2v6h-6v-6h4ZM25 25c-2 3-5 4-9 4"/></svg><small>Support</small></button>
+        </div>
+      </div>
+    </section>
+    <section class="screen home-screen" id="home">
+      <div class="home-orange">
+        <header class="home-header">
+          <button class="plain-icon" id="menuBtn" aria-label="Menu">☰</button>
+          <div class="boa-brand"><img class="boa-mark" src="boa-logo-white.png" alt="Bank of Abyssinia logo"><span class="brand-copy"><b>አቢሲኒያ ባንክ</b><strong>Bank of Abyssinia</strong></span></div>
+          <button class="plain-icon logout" id="logoutBtn" aria-label="Log out" title="Log out"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 4H7.5A3.5 3.5 0 0 0 4 7.5v17A3.5 3.5 0 0 0 7.5 28H17"/><path d="M14 16h14m-6-6 6 6-6 6"/></svg></button>
+        </header>
+        <div class="total-balance"><h1>Total Balance</h1><div class="total-line"><span>ETB</span><b id="maskedBalance">★★★★★★★</b><button id="eyeBtn" aria-label="Show balance"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
+        <div class="account-summary">
+          <div class="summary-title">Account Balance</div>
+          <div class="summary-amount">ETB&nbsp; <b id="cardBalance">★★★★★★★</b></div>
+          <div class="summary-number">AFLA SAVING&nbsp; 2****9092 <button id="copyAccount" aria-label="Copy account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V5.5A1.5 1.5 0 0 1 9.5 4h9A1.5 1.5 0 0 1 20 5.5v10a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="M5.5 8H15a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 15 20H5.5A1.5 1.5 0 0 1 4 18.5v-9A1.5 1.5 0 0 1 5.5 8Z"/></svg></button></div>
+        </div>
+        <div class="ornament" aria-hidden="true">
+          <svg class="flower-pattern" viewBox="0 0 360 58" preserveAspectRatio="none">
+            <g fill="none" stroke="#ffd18a" stroke-width="2" stroke-linejoin="round" opacity=".8">
+              <path d="M18 29 34 3 50 29 34 55Z"/>
+              <path d="M84 50 103 13 145 13 126 50Z"/>
+              <path d="M164 54 180 20 196 54Z"/>
+              <path d="M214 13 256 13 275 50 233 50Z"/>
+              <path d="M294 29 310 3 326 29 310 55Z"/>
+              <path d="M0 43 8 29 16 43M344 43 352 29 360 43"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="home-sheet">
+        <div class="service-grid" id="serviceGrid"></div>
+        <button class="merchant" data-go="merchant"><svg class="qr-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15V6a2 2 0 0 1 2-2h9M25 4h9a2 2 0 0 1 2 2v9M36 25v9a2 2 0 0 1-2 2h-9M15 36H6a2 2 0 0 1-2-2v-9"/><rect x="10" y="10" width="7" height="7" rx="1"/><rect x="23" y="10" width="7" height="7" rx="1"/><rect x="10" y="23" width="7" height="7" rx="1"/><path d="M23 23h4v4h-4zm7 7h-3m3-7v4"/></svg>Pay Merchant</button>
+        <nav class="bottom-nav">
+          <button class="active" data-go="home"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5 16 3l13 11.5M6.5 12.5V29h7.2v-9h4.6v9h7.2V12.5" /></svg></span>Home</button>
+          <button data-go="accounts"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h23l-6-6M28 22H5l6 6" /></svg></span>Transfer</button>
+          <button data-go="apps"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="1.5"/><path d="m22 3 7 7-7 7-7-7z"/><rect x="3" y="19" width="11" height="11" rx="1.5"/><rect x="19" y="19" width="11" height="11" rx="1.5"/></svg></span>Apps</button>
+          <button data-go="utilities"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h17l5 5v19H5zM22 4v6h5M9 14h13M9 19h13M9 24h9"/><path d="M2 8v21h20"/></svg></span>Utilities</button>
+          <button data-go="transactions"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h17v22H7zM4 7H2v22h18v-4M11 9h9M11 14h9M11 19h7"/><path d="M11 7h17v22H11zM15 12h9M15 17h9M15 22h6"/></svg></span>Transactions</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="screen" id="accounts">
+      <header class="sub-header"><button class="back" data-back="home">‹</button><b>Accounts</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="accounts-body"><h2>From Account</h2><button class="account-row" id="chooseAccount"><span class="briefcase"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="24" height="17" rx="2"/><path d="M11 10V6h10v4M4 17h24M13 17v3h6v-3"/></svg></span><span class="account-detail"><b>AFLA SAVING</b><small>267689092</small></span><span class="chevron">›</span></button></div>
+    </section>
+
+    <section class="screen" id="boaFromAccount">
+      <header class="sub-header"><button class="back" data-back="home">‹</button><b>Accounts</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="accounts-body boa-accounts-body"><h2>From Account</h2><button class="account-row" id="chooseBoaAccount"><span class="briefcase"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="10" width="24" height="17" rx="2"/><path d="M11 10V6h10v4M4 17h24M13 17v3h6v-3"/></svg></span><span class="account-detail"><b>AFLA SAVING</b><small>238029902</small></span><span class="chevron">›</span></button></div>
+      <p class="prototype-disclaimer boa-disclaimer">SIMULATED PROTOTYPE — sample account only.</p>
+    </section>
+
+    <section class="screen transfer-screen" id="boaToAccount">
+      <header class="sub-header"><button class="back" data-back="boaFromAccount">‹</button><b>Transfer within BOA</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="boa-to-top"><label for="boaRecipientAccount">To Account</label><input id="boaRecipientAccount" placeholder="Enter Account Number" inputmode="numeric" maxlength="20"></div>
+      <div class="recent-sheet boa-recent-sheet"><h2>Recent Transactions</h2><div id="boaRecentList"></div><button class="continue" id="boaToRecipient" disabled>Continue</button></div>
+    </section>
+
+    <section class="screen amount-screen" id="boaRecipient">
+      <header class="sub-header"><button class="back" data-back="boaToAccount">‹</button><b>Recipient Name</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="amount-entry-body boa-recipient-body">
+        <label for="boaRecipientName">Verify the Name</label>
+        <input class="verified-name boa-name-input" id="boaRecipientName" placeholder="Enter recipient name" maxlength="60" autocomplete="off">
+        <label for="boaTransferAmount">Enter Amount</label>
+        <div class="amount-entry-field"><b>ETB</b><input id="boaTransferAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" aria-label="Transfer amount"></div>
+        <button class="amount-continue" id="boaRecipientContinue" disabled>Continue</button>
+        <p class="prototype-disclaimer">SIMULATED PROTOTYPE — no real transfer is made.</p>
+      </div>
+    </section>
+
+    <section class="screen transfer-screen" id="transfer">
+      <header class="sub-header"><button class="back" data-back="accounts">‹</button><b>Other Bank Transfer</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="transfer-top">
+        <label for="bankPicker">Select Bank</label>
+        <button class="bank-select" id="bankPicker">Please select bank <span>›</span></button>
+        <div id="recipientFields" class="recipient-fields" hidden>
+          <label for="recipientNameInput">Recipient Name</label>
+          <input id="recipientNameInput" placeholder="Enter recipient name" maxlength="60">
+        </div>
+        <label for="recipientAccount">Account Number</label>
+        <input id="recipientAccount" placeholder="Enter Account Number" inputmode="numeric" maxlength="20" value="248634992">
+      </div>
+      <div class="recent-sheet"><h2>Recent Transactions</h2><div id="recentList"></div><button class="continue" id="toReview" disabled>Continue</button></div>
+    </section>
+
+    <section class="screen" id="banks">
+      <header class="sub-header"><button class="back" data-back="transfer">‹</button><b>Other Bank Transfer</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="bank-sheet"><p>Please select bank</p><div id="bankList"></div></div>
+    </section>
+
+    <section class="screen amount-screen" id="amountEntry">
+      <header class="sub-header"><button class="back" data-back="transfer">‹</button><b>Amount</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="amount-entry-body">
+        <label for="verifiedRecipient">Verify the Name</label>
+        <div class="verified-name" id="verifiedRecipient">RECIPIENT</div>
+        <label for="transferAmount">Enter Amount</label>
+        <div class="amount-entry-field"><b>ETB</b><input id="transferAmount" type="number" min="0.01" step="0.01" inputmode="decimal" value="1.00" aria-label="Transfer amount"></div>
+        <button class="amount-continue" id="amountContinue">Continue</button>
+      </div>
+    </section>
+
+    <section class="screen" id="review">
+      <header class="sub-header"><button class="back" data-back="transfer">‹</button><b>Review</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="review-body">
+        <div class="review-card"><span>From</span><b id="reviewFrom">Abel · 267689092</b></div>
+        <div class="review-card"><span>Receiver Account</span><b id="reviewAccount">—</b></div>
+        <div class="review-card"><span>Receiver Name</span><b id="reviewName">RECIPIENT</b></div>
+        <div class="review-card amount-review-card" id="reviewAmountCard"><span>Amount</span><b id="reviewAmount">ETB 1.00</b></div>
+        <div class="review-card service-charge" id="reviewServiceCharge"><span>Service Charge<small>VAT + Disaster Fund included</small></span><b id="reviewCharge">ETB 0.01</b></div>
+        <div class="note-heading"><b>Note</b><button id="pinNote">Use PIN</button></div>
+        <textarea id="note" placeholder="Note"></textarea>
+        <input id="amount" type="hidden" value="1.00">
+        <button class="primary" id="confirmTransfer">Continue</button>
+      </div>
+
+      <div class="auth-overlay" id="transferPinModal" hidden>
+        <div class="auth-sheet" id="transferPinSheet">
+          <div class="auth-top"><span class="auth-handle"></span></div>
+          <div class="auth-title">PIN</div>
+          <p class="auth-prompt">Enter your PIN to authorize the transaction</p>
+          <div class="auth-dots" id="transferPinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="auth-error" id="transferPinError" aria-live="polite"></p>
+          <button class="auth-continue" id="transferPinContinue">Continue</button>
+          <div class="auth-keypad" id="transferPinKeypad">
+            <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+            <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+            <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+            <span></span><button data-digit="0">0</button><button data-delete="1">⌫</button>
+          </div>
+        </div>
+        <div class="payment-processing" id="paymentProcessing" hidden role="status" aria-live="polite">
+          <div class="payment-spinner"></div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="success">
+      <header class="sub-header"><span></span><b>Acknowledgement</b><span></span></header>
+      <div class="success-body"><div class="success-check">✓</div><h2>Successful</h2>
+        <div class="receipt-row"><span>Source Acct</span><b id="receiptSourceAccount">2****9092</b></div>
+        <div class="receipt-row"><span>Source Account Name</span><b id="receiptSourceName">Abel Selemon Feyesa</b></div>
+        <div class="receipt-row"><span>Amount</span><b id="receiptAmount">ETB 1.00</b></div>
+        <div class="receipt-row" id="receiptServiceChargeRow"><span>Service Charge</span><b id="receiptServiceCharge">ETB 0.00</b></div>
+        <div class="receipt-row"><span>Transaction Type</span><b id="receiptType">Other Bank Transfer</b></div>
+        <div class="receipt-row"><span>Receiver Account</span><b id="receiptAccount">—</b></div>
+        <div class="receipt-row"><span>Receiver Name</span><b id="receiptName">—</b></div>
+        <div class="receipt-row"><span>Transaction Date</span><b id="receiptDate">—</b></div>
+        <div class="receipt-row"><span>Transaction Reference</span><b id="receiptRef">BOA-000000</b></div>
+        <div class="receipt-row"><span>Bank Name</span><b id="receiptBank">—</b></div>
+        <div class="receipt-row"><span>Note</span><b id="receiptNote">—</b></div>
+        <div class="receipt-qr"><img id="receiptQrImage" src="receipt-verification-qr.png" alt="Unique demo transaction verification QR code"></div><p class="qr-caption" id="qrCaption">Scan to verify this demo transaction</p>
+        <div class="receipt-actions">
+          <button id="saveReceipt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16" /></svg>Screenshot</button>
+          <button id="shareReceipt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.5-4.5M8.2 13.2l7.5 4.5"/></svg>Share</button>
+        </div>
+        <button class="primary" data-back="home">Back To Home</button><button class="primary new-transfer" data-go="transfer">New Transfer</button>
+      </div>
+    </section>
+
+    <section class="screen" id="menu"><header class="sub-header"><button class="back" data-back="home">‹</button><b>Menu</b><button class="cancel" data-back="home">Cancel</button></header><div class="simple-list"><button data-go="accounts">Transfer to other banks　›</button><button data-go="transactions">Transactions　›</button><button data-go="apps">Apps　›</button><button data-go="utilities">Utilities　›</button></div></section>
+    <section class="screen" id="apps"><header class="sub-header"><button class="back" data-back="home">‹</button><b>Apps</b><button class="cancel" data-back="home">Cancel</button></header><div class="simple-list"><button data-go="transfer">Other Bank Transfer　›</button><button data-go="merchant">Pay Merchant　›</button></div></section>
+    <section class="screen" id="utilities"><header class="sub-header"><button class="back" data-back="home">‹</button><b>Utilities</b><button class="cancel" data-back="home">Cancel</button></header><div class="simple-list"><button>Tax　›</button><button>Fuel Payment　›</button><button>Airtime Topup　›</button><button>Pay ET Ticket　›</button><button>Branch Service　›</button></div></section>
+    <section class="screen transactions-screen" id="transactions">
+      <header class="sub-header"><button class="back" data-back="home">‹</button><b>Transactions</b><button class="cancel" data-back="home">Cancel</button></header>
+      <div class="transactions-tools"><input id="transactionSearch" placeholder="Search Transactions" aria-label="Search Transactions"><button id="refreshTransactions" aria-label="Refresh">⟳</button><button id="filterTransactions" aria-label="Filter">☷</button></div>
+      <div class="transaction-list" id="transactionHistory"></div>
+      <nav class="bottom-nav transaction-nav"><button data-go="home"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14.5 16 3l13 11.5M6.5 12.5V29h7.2v-9h4.6v9h7.2V12.5" /></svg></span>Home</button><button data-go="accounts"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h23l-6-6M28 22H5l6 6" /></svg></span>Transfer</button><button data-go="apps"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="1.5"/><path d="m22 3 7 7-7 7-7-7z"/><rect x="3" y="19" width="11" height="11" rx="1.5"/><rect x="19" y="19" width="11" height="11" rx="1.5"/></svg></span>Apps</button><button data-go="utilities"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h17l5 5v19H5zM22 4v6h5M9 14h13M9 19h13M9 24h9"/><path d="M2 8v21h20"/></svg></span>Utilities</button><button class="active" data-go="transactions"><span class="nav-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h17v22H7zM4 7H2v22h18v-4M11 9h9M11 14h9M11 19h7"/><path d="M11 7h17v22H11zM15 12h9M15 17h9M15 22h6"/></svg></span>Transactions</button></nav>
+    </section>
+    <section class="screen transaction-detail-screen" id="transactionDetail">
+      <header class="sub-header"><button class="back" data-back="transactions">‹</button><b>Transaction Details</b><button class="cancel" data-back="transactions">Cancel</button></header>
+      <div class="transaction-detail-body" id="transactionDetailBody"></div>
+      <div class="detail-actions">
+        <button id="detailScreenshot"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v18m-8-8 8 8 8-8M5 26h22" /></svg>Screenshot</button>
+        <button id="detailShare"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="24" cy="6" r="3.5"/><circle cx="7" cy="16" r="3.5"/><circle cx="24" cy="26" r="3.5"/><path d="m10 14 11-6M10 18l11 6" /></svg>Share</button>
+      </div>
+    </section>
+    <section class="screen" id="merchant"><header class="sub-header"><button class="back" data-back="home">‹</button><b>Pay Merchant</b><button class="cancel" data-back="home">Cancel</button></header><div class="simple-list"><p>Merchant payment is a simulated prototype screen.</p></div></section>
+    <section class="screen verify-screen" id="verifyReceipt">
+      <header class="sub-header"><span></span><b>Transaction Verification</b><span></span></header>
+      <div class="verify-content">
+        <div class="verify-mark">✓</div><h1>Transaction Record</h1>
+        <p class="verify-demo-label">DEMO RECORD · NOT BANK-VERIFIED</p>
+        <div class="verify-status">Successful (simulated)</div>
+        <div class="verify-row"><span>Amount</span><b id="verifyAmount">—</b></div>
+        <div class="verify-row"><span>Sender</span><b id="verifySender">—</b></div>
+        <div class="verify-row"><span>Receiver</span><b id="verifyReceiver">—</b></div>
+        <div class="verify-row"><span>Receiver Account</span><b id="verifyAccount">—</b></div>
+        <div class="verify-row"><span>Bank</span><b id="verifyBank">—</b></div>
+        <div class="verify-row"><span>Transaction Type</span><b id="verifyType">—</b></div>
+        <div class="verify-row"><span>Date & Time</span><b id="verifyDate">—</b></div>
+        <div class="verify-row"><span>Reference</span><b id="verifyReference">—</b></div>
+        <p class="verify-footnote">This page displays transaction information encoded in the QR code. It does not confirm that money was sent or received by a bank.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div><script src="app.js"></script>
+</body></html>

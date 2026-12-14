@@ -1,0 +1,589 @@
+:root{--orange:#F2AA00;--orange-deep:#F2AA00;--ink:#603b18;--paper:#f7f6f8;--line:#d6d3d4;--muted:#777}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#4b4849;background:#171311}body{display:flex;justify-content:center}.device{width:min(100vw,430px);height:100dvh;min-height:650px;background:var(--paper);overflow:hidden;position:relative;box-shadow:0 0 35px #0009}#app{height:100%;position:relative}.screen{display:none;height:100%;overflow-y:auto;background:var(--paper);scrollbar-width:none}.screen::-webkit-scrollbar{display:none}.screen.active{display:block}.home-screen{overflow:hidden;background:var(--orange)}
+/* Home screen proportions and palette follow the supplied phone photo. */
+.home-orange{height:54%;min-height:425px;position:relative;background:linear-gradient(145deg,#f9a00a 0%,#f29408 56%,#d98520 100%);color:var(--ink)}.home-header{height:78px;padding:13px 20px 0;display:flex;align-items:center;justify-content:space-between}.plain-icon{border:0;background:transparent;color:#684016;font-size:29px;width:38px;padding:0}.logout{font-size:27px}.boa-brand{display:flex;align-items:center;gap:9px;color:#744516}.boa-mark{width:40px;height:40px;object-fit:contain;display:block;flex:0 0 40px;background:#fff;border-radius:5px}.brand-copy{display:flex;flex-direction:column;gap:2px;font-size:13px}.brand-copy b{font-size:12px}.brand-copy strong{font-size:14px}.total-balance{text-align:center;padding-top:12px}.total-balance h1{font-size:25px;margin:0 0 22px;font-weight:700;color:#633a13}.total-line{display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;font-weight:bold}.total-line b{letter-spacing:3px;font-size:23px}.total-line button{border:0;background:none;color:#653a12;font-size:25px;padding:0 0 0 5px}.account-summary{position:relative;z-index:2;margin:18px auto 0;width:84%;height:198px;border-radius:20px;background:#f8f6f9;box-shadow:0 2px 8px #7d480d22;display:flex;flex-direction:column;align-items:center;padding:24px 10px;color:#535052}.summary-title{font-size:22px;margin-bottom:30px}.summary-amount{font-size:21px;margin-bottom:30px}.summary-amount b{letter-spacing:2px}.summary-number{font-size:19px;display:flex;align-items:center;gap:8px}.summary-number button{border:0;background:none;color:#777;font-size:25px;padding:0 0 0 5px}.ornament{text-align:center;color:#ffc04c;font-size:31px;opacity:.45;margin-top:4px}.home-sheet{position:absolute;top:49%;bottom:0;left:0;right:0;border-radius:43px 43px 0 0;background:#f8f7f9;padding:43px 17px 0;box-shadow:0 -3px 12px #0000000c;overflow-y:auto}.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 12px}.service{height:112px;border:0;border-radius:10px;background:#fbfafb;box-shadow:0 3px 7px #00000020;display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center;padding:8px 3px 7px;color:#555;font-size:13px;line-height:1.35}.service .symbol{font-size:33px;line-height:1;color:#d9914b}.service:nth-child(3) .symbol{color:#477da4}.service:nth-child(4n) .symbol{color:#e39a4d}.service:nth-child(6) .symbol{font-size:15px;color:#4b9b79}.service:nth-child(10) .symbol{color:#c9434c}.merchant{height:59px;width:82%;margin:34px auto 0;display:flex;align-items:center;justify-content:center;gap:25px;border:0;border-radius:10px;background:#e99424;color:#704516;font-size:19px;font-weight:600;box-shadow:0 2px 4px #0001}.qr-icon{font-size:31px}.bottom-nav{height:76px;position:sticky;bottom:0;margin:14px -17px 0;background:#f8f7f9;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;border-radius:0 0 24px 24px}.bottom-nav button{height:70px;border:0;background:none;color:#817b7d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px}.bottom-nav button span{font-size:32px;color:#d4a274;line-height:1}.bottom-nav button.active{color:#67544b}
+.sub-header{height:82px;background:var(--orange);display:grid;grid-template-columns:50px 1fr 70px;align-items:center;padding:0 18px;color:#5d380f}.sub-header>b{text-align:center;font-size:19px}.back,.cancel{border:0;background:none;color:#5d380f}.back{text-align:left;font-size:37px;line-height:1}.cancel{text-align:right;font-size:16px;font-weight:600}.accounts-body{min-height:calc(100% - 82px);background:#f8f7f9;border-radius:25px 25px 0 0;margin-top:-1px;padding:57px 24px}.accounts-body h2{font-size:19px;font-weight:400;margin:0 0 45px}.account-row{height:88px;width:100%;border:0;border-radius:9px;background:#fff;box-shadow:0 3px 8px #00000012;display:flex;align-items:center;text-align:left;padding:0 22px;gap:30px;color:#555}.briefcase{font-size:27px;color:#d49a64}.account-detail{display:flex;flex-direction:column;gap:8px}.account-detail b{font-size:18px;font-weight:400}.account-detail small{font-size:15px;color:#888}.chevron{margin-left:auto;color:#dc9b5b;font-size:30px}
+.transfer-screen{background:var(--orange);overflow:hidden}.transfer-screen .sub-header{height:82px}.transfer-top{height:305px;padding:23px 9% 25px;color:#603b17}.transfer-top label{display:block;font-size:20px;margin:2px 0 24px}.transfer-top label:not(:first-child){margin-top:24px;margin-bottom:19px}.bank-select,.transfer-top input{width:100%;height:70px;border:0;border-radius:7px;background:#f7f6f8;padding:0 21px;text-align:left;color:#777;font-size:18px}.bank-select{display:flex;align-items:center;justify-content:space-between}.bank-select span{font-size:29px;color:#777}.transfer-top input::placeholder{color:#8c898a}.recent-sheet{position:relative;height:calc(100% - 387px);min-height:360px;border-radius:27px 27px 0 0;background:#f8f7f9;padding:45px 30px 20px;overflow-y:auto}.recent-sheet h2{font-size:20px;font-weight:400;margin:0 0 25px}.recent-item{height:103px;border-bottom:1px solid #aaa;display:flex;align-items:center;gap:17px}.recent-avatar{width:46px;height:46px;border-radius:50%;background:#eee0d5;color:#9b8069;display:flex;align-items:center;justify-content:center;font-size:25px;flex:none}.recent-meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}.recent-meta b{font-size:17px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent-meta small{font-size:15px;line-height:1.25;color:#888}.recent-item button{border:0;background:none;font-size:30px;color:#777}.continue{height:67px;width:100%;margin-top:50px;border:1px solid #c8c5c6;border-radius:7px;background:transparent;color:#858183;font-size:20px}.continue:not(:disabled){background:var(--orange);border-color:var(--orange);color:#59350f}
+.bank-sheet{height:calc(100% - 82px);margin-top:-1px;border-radius:25px 25px 0 0;background:#f8f7f9;padding:40px 23px 20px;overflow-y:auto}.bank-sheet p{margin:0 0 24px;color:#777;font-size:16px}.bank-option{width:100%;height:64px;border:0;border-bottom:1px solid #bcb9ba;background:none;display:flex;align-items:center;gap:25px;text-align:left;padding:0 22px;color:#666;font-size:17px}.bank-option .bank-icon{font-size:22px;color:#999}.bank-option .arrow{margin-left:auto;font-size:25px;color:#888}
+.review-body{padding:13px 19px 25px}.review-card{height:87px;border-radius:7px;background:#fff;box-shadow:0 3px 8px #0000001b;margin-bottom:13px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}.review-card span{color:#4d4a4b}.review-card b{text-align:right;font-size:15px;font-weight:400;color:#444}.service-charge{height:98px}.service-charge small{display:block;font-size:10px;color:#aaa;margin-top:7px}.note-heading{display:flex;justify-content:space-between;align-items:center;margin:54px 2px 17px;font-size:18px}.note-heading button{border:0;background:none;color:#b98b71;font-size:15px}.review-body textarea{height:78px;width:100%;border:1px solid #d5d2d3;border-radius:5px;padding:15px;font:16px Arial;background:transparent}.amount-label{display:block;margin:15px 0 7px;font-size:13px;color:#777}.amount-input{width:100%;height:46px;border:1px solid #d5d2d3;border-radius:5px;padding:10px;font-size:17px;background:white}.primary{height:61px;width:100%;border:0;border-radius:10px;background:#e99420;color:#633b14;font-size:20px;margin-top:18px}.success-body{padding:0 22px 22px}.success-check{width:43px;height:43px;border-radius:50%;background:#18c76a;color:#fff;font-size:35px;font-weight:bold;text-align:center;line-height:43px;margin:-2px auto 8px}.success-body h2{text-align:center;font-size:19px;margin:0 0 23px}.receipt-row{min-height:29px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:3px}.receipt-row span{max-width:47%;color:#454142}.receipt-row b{max-width:53%;text-align:right;font-weight:500;color:#343031}.receipt-qr{width:106px;height:106px;margin:22px auto 4px;background:#fff;border:5px solid #eee;display:grid;place-items:center}.qr-pattern{font-size:24px;line-height:1.05;letter-spacing:1px;color:#333;text-align:center}.qr-caption{text-align:center;font-size:13px;margin:7px 0 25px}.receipt-actions{display:flex;gap:8px}.receipt-actions button{height:48px;flex:1;border:0;background:#faf9fa;box-shadow:0 2px 6px #0002;color:#888;font-size:15px}.success-body .primary{margin-top:7px}.new-transfer{margin-top:7px!important}.prototype-disclaimer{text-align:center;font-size:9px;color:#999;margin:8px 0}.simple-list{padding:25px}.simple-list button{width:100%;height:62px;border:0;border-bottom:1px solid #ddd;background:#fff;text-align:left;padding:0 15px;color:#555;font-size:16px}.simple-list p{color:#777}.toast{position:fixed;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);background:#30271f;color:#fff;padding:11px 17px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}@media(min-width:500px){body{padding:12px 0}.device{height:min(900px,calc(100dvh - 24px));border-radius:28px}.screen{border-radius:28px}}
+
+/* Refined iconography and visible transfer action. */
+.prototype-chip{display:inline-block;font-size:9px;letter-spacing:1.2px;font-weight:700;color:#704216;background:#ffffff55;border:1px solid #ffffff66;border-radius:10px;padding:4px 9px;margin:0 auto 8px}
+.total-balance{padding-top:5px}
+.service .symbol{height:39px;display:grid;place-items:center}
+.service-svg{width:34px;height:34px;display:block;color:#d89a61}
+.service-svg.telebirr{color:#4b86ad}
+.service-svg.airtime{color:#e29a50}
+.service-svg.mpesa{width:43px;color:#4c9b79}
+.service-svg.water{color:#c84b55}
+.service-svg.spin{color:#d99a62}
+.service-svg.customize{color:#d99a62}
+.service-svg.arrows{color:#d99a62}
+.service-svg.branch{color:#cda080}
+.service-svg.loan{color:#d99a62}
+.recent-sheet{display:flex;flex-direction:column;overflow-y:auto;padding-bottom:16px}
+#recentList{flex:0 0 auto}
+.continue{position:sticky;bottom:0;flex:0 0 58px;margin-top:auto;margin-bottom:0;background:#f8f7f9;z-index:3}
+.continue:not(:disabled){background:var(--orange);border-color:var(--orange)}
+.transfer-top{height:285px}
+.recent-sheet{height:calc(100% - 367px)}
+@media(max-height:740px){.transfer-top{height:260px;padding-top:15px}.transfer-top label{margin-bottom:12px}.transfer-top label:not(:first-child){margin-top:14px;margin-bottom:10px}.bank-select,.transfer-top input{height:58px}.recent-sheet{height:calc(100% - 342px);padding-top:25px}.recent-item{height:82px}.continue{flex-basis:54px}}
+
+/* Refined iconography and visible transfer action. */
+.prototype-chip{display:inline-block;font-size:9px;letter-spacing:1.2px;font-weight:700;color:#704216;background:#ffffff55;border:1px solid #ffffff66;border-radius:10px;padding:4px 9px;margin:0 auto 8px}
+.total-balance{padding-top:5px}
+.service .symbol{height:39px;display:grid;place-items:center}
+.service-svg{width:34px;height:34px;display:block;color:#d89a61}
+.service-svg.telebirr{color:#4b86ad}
+.service-svg.airtime{color:#e29a50}
+.service-svg.mpesa{width:43px;color:#4c9b79}
+.service-svg.water{color:#c84b55}
+.service-svg.spin{color:#d99a62}
+.service-svg.customize{color:#d99a62}
+.service-svg.arrows{color:#d99a62}
+.service-svg.branch{color:#cda080}
+.service-svg.loan{color:#d99a62}
+.recent-sheet{display:flex;flex-direction:column;overflow-y:auto;padding-bottom:16px}
+#recentList{flex:0 0 auto}
+.continue{position:sticky;bottom:0;flex:0 0 58px;margin-top:auto;margin-bottom:0;background:#f8f7f9;z-index:3}
+.continue:not(:disabled){background:var(--orange);border-color:var(--orange)}
+.transfer-top{height:285px}
+.recent-sheet{height:calc(100% - 367px)}
+@media(max-height:740px){.transfer-top{height:260px;padding-top:15px}.transfer-top label{margin-bottom:12px}.transfer-top label:not(:first-child){margin-top:14px;margin-bottom:10px}.bank-select,.transfer-top input{height:58px}.recent-sheet{height:calc(100% - 342px);padding-top:25px}.recent-item{height:82px}.continue{flex-basis:54px}}
+
+/* Transactions screens follow the supplied Bank of Abyssinia reference layout. */
+.prototype-chip{display:inline-block;font-size:8px;letter-spacing:1px;font-weight:700;color:#704216;background:#ffffff55;border:1px solid #ffffff66;border-radius:10px;padding:4px 9px;margin:0 auto 8px}
+.transactions-screen{background:#f8f7f9;position:relative;padding-bottom:78px}
+.transactions-tools{height:94px;display:flex;align-items:center;gap:12px;padding:15px 28px;background:#f8f7f9}
+.transactions-tools input{height:54px;min-width:0;flex:1;border:1px solid #e2dfe0;border-radius:6px;background:#faf9fa;padding:0 12px;font-size:16px;color:#555}
+.transactions-tools button{width:45px;height:48px;border:0;background:transparent;color:#c88f57;font-size:32px;line-height:1}
+.transaction-list{padding:4px 15px 18px;display:flex;flex-direction:column;gap:13px}
+.transaction-card{height:91px;width:100%;flex:none;border:0;border-radius:8px;background:#fff;box-shadow:0 3px 8px #00000019;padding:0 18px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#454142}
+.transaction-copy{display:flex;flex-direction:column;gap:8px;min-width:0}
+.transaction-copy b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.transaction-copy small{font-size:12px;color:#888}
+.transaction-amount{text-align:right;font-size:14px;font-weight:600}
+.transaction-amount small{display:block;font-size:11px;color:#888;font-weight:400;margin-top:4px}
+.transaction-amount.negative{color:#b65b64}.transaction-amount.positive{color:#67b978}
+.transaction-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);margin:0;padding:0 4px;background:#f8f7f9;z-index:4}
+.empty-transactions{padding:20px;text-align:center;color:#888}
+.transaction-detail-screen{position:relative;padding-bottom:95px;background:#f8f7f9}
+.transaction-detail-body{padding:88px 23px 20px;}
+.detail-row{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:14px;color:#484445}
+.detail-row span{flex:1}.detail-row b{max-width:58%;text-align:right;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.detail-actions{position:absolute;left:22px;right:22px;bottom:30px;display:flex;gap:10px}
+.detail-actions button{height:62px;flex:1;border:0;background:#faf9fa;box-shadow:0 2px 6px #0002;color:#777;font-size:15px}
+.detail-actions button span{font-size:27px;color:#dc984c;vertical-align:middle;margin-right:8px}
+.prototype-disclaimer{text-align:center;color:#999;font-size:9px;margin:24px 0 0}
+@media(max-height:740px){.transaction-detail-body{padding-top:45px}.detail-row{min-height:48px}}
+
+/* Added student-project access gate; existing home-screen styling is preserved. */
+.recipient-fields[hidden]{display:none}
+.recipient-fields{margin-top:15px}
+.recipient-fields label{margin-top:0!important;margin-bottom:10px!important}
+.recipient-fields input{margin-bottom:2px}
+.transfer-top{height:365px}
+.recent-sheet{height:calc(100% - 447px)}
+@media(max-height:740px){.transfer-top{height:330px}.recent-sheet{height:calc(100% - 412px)}}
+
+/* Aster Wallet password/PIN page styles */
+.login-screen{background:#f8f7f9;overflow:hidden;display:none}.login-screen.active{display:flex;flex-direction:column}.login-orange{height:29%;min-height:205px;background:#F2AA00;display:flex;align-items:center;justify-content:center}.login-brand{display:flex;align-items:center;gap:13px;color:#603b18}.login-mark{width:76px;height:76px;object-fit:contain;display:block;background:transparent;border-radius:0}.login-brand div{display:flex;flex-direction:column;gap:5px;letter-spacing:1px}.login-brand b{font-size:22px}.login-brand small{font-size:10px;font-weight:700;letter-spacing:2px}.login-panel{flex:1;margin-top:-2px;border-radius:34px 34px 0 0;background:#f8f7f9;padding:22px 25px 12px;display:flex;flex-direction:column;min-height:0}.login-welcome{position:relative;display:flex;flex-direction:column;gap:5px;font-size:15px;color:#686365}.login-welcome b{font-size:17px;color:#4c4749}.language{position:absolute;right:0;top:4px;font-size:15px;font-weight:600}.pin-label{text-align:center;font-size:21px;color:#777;margin:43px 0 28px}.pin-dots{display:flex;justify-content:center;gap:9px}.pin-dots i{width:clamp(34px,11vw,51px);height:53px;border:1px solid #d8d4d6;border-radius:11px;background:transparent;display:block}.pin-dots i.filled{background:radial-gradient(circle,#7c7779 0 5px,transparent 6px)}.pin-error{height:18px;text-align:center;color:#b64f4f;font-size:12px;margin:8px 0 0}.keypad{flex:1;min-height:260px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);align-items:center;justify-items:center;padding:4px 12px}.keypad button{width:64px;height:58px;border:0;background:transparent;color:#555;font-size:28px;font-weight:400;border-radius:50%}.keypad button:active{background:#e8e5e7}.keypad .pin-submit{background:#e9e6e8;color:#b5afb2}.login-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center;padding:5px 0 2px;color:#696467;font-size:24px}.login-shortcuts span{display:flex;flex-direction:column;align-items:center;gap:3px}.login-shortcuts small{font-size:11px}.login-disclaimer{text-align:center;color:#8c8588;font-size:8px;letter-spacing:.3px;margin:8px 0 0}.home-screen .prototype-chip{display:inline-block}.home-header .brand-copy b{font-size:12px}.home-header .brand-copy strong{font-size:13px}
+
+
+
+/* Transaction authorization PIN sheet (training demo) */
+.auth-overlay{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.48);display:flex;align-items:flex-end;justify-content:center}
+.auth-overlay[hidden]{display:none}
+.auth-sheet{width:100%;height:61%;background:#fff;border-radius:30px 30px 28px 28px;padding:14px 22px 18px;box-sizing:border-box;color:#333;display:flex;flex-direction:column;box-shadow:0 -4px 22px rgba(0,0,0,.12)}
+.auth-top{height:28px;display:flex;align-items:center;justify-content:space-between}
+.auth-handle{width:66px;height:4px;border-radius:5px;background:#cfcfcf;margin-left:auto;margin-right:auto}
+.auth-biometrics{position:absolute;right:32px;top:16px;color:#c58b4b;font-size:13px}
+.auth-title{text-align:center;color:#aaa;font-size:18px;margin:8px 0 20px}
+.auth-prompt{text-align:center;font-size:14px;margin:0 0 24px}
+.auth-dots{display:flex;justify-content:center;gap:8px;margin:36px 0 8px}
+.auth-dots i{display:block;width:38px;height:3px;background:#d9a56d;border-radius:2px}
+.auth-dots i.filled{background:#b87936;height:4px}
+.auth-error{height:15px;text-align:center;color:#b3261e;font-size:11px;margin:0}
+.auth-continue{height:43px;border:1px solid #ddd;border-radius:7px;background:#fff;color:#777;font-size:15px;margin:4px 32px 22px}
+.auth-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:auto}
+.auth-keypad button{height:43px;border:0;border-radius:5px;background:#f5f5f5;color:#333;font-size:20px}
+.auth-keypad span{height:43px}
+
+
+/* Requested receipt and home-page presentation */
+#app, #app *{font-weight:700!important}
+.receipt-row b,.receipt-row span{font-weight:700!important}
+.receipt-actions button{display:flex;align-items:center;justify-content:center;gap:10px;color:#c58b4b;font-weight:700}
+.receipt-actions svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#eyeBtn{color:#e32636!important}
+#eyeBtn svg{stroke:#e32636}
+
+#eyeBtn svg{display:block;stroke:#e32636!important}
+
+
+/* Compact, fixed home dashboard: all tiles, merchant shortcut and tab bar fit without scrolling. */
+.home-screen{overflow:hidden!important}
+.home-orange{height:50%;min-height:350px}
+.home-sheet{top:46%;bottom:0;padding:12px 12px 0;overflow:hidden!important;display:flex;flex-direction:column;gap:7px}
+.service-grid{flex:1 1 auto;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px 7px}
+.service{height:auto;min-height:0;border-radius:9px;padding:4px 2px;justify-content:center;gap:3px;font-size:11px;line-height:1.12;box-shadow:0 2px 5px #00000018}
+.service .symbol{display:flex;align-items:center;justify-content:center;height:27px}
+.service-svg{width:26px;height:26px;display:block}
+.service:nth-child(3) .symbol,.service:nth-child(6) .symbol{color:#d9914b}
+.merchant{flex:0 0 48px;height:48px;width:94%;margin:0 auto;border-radius:10px;gap:18px;font-size:18px}
+.qr-icon{font-size:28px}
+.bottom-nav{flex:0 0 70px;height:70px;position:static;margin:0 -12px 0;padding:0 2px;border-radius:0 0 24px 24px}
+.bottom-nav button{height:68px;gap:1px;font-size:12px;transition:color .18s ease,transform .18s ease}
+.bottom-nav button:active{transform:scale(.94)}
+.bottom-nav .nav-icon{display:flex;align-items:center;justify-content:center;height:36px;width:38px;color:#d4a274}
+.bottom-nav .nav-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav button.active .nav-icon{color:#d48d48}
+.summary-number button{width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.summary-number button svg{width:22px;height:22px;fill:none;stroke:#8a8587;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:700px){
+ .home-orange{height:49%;min-height:320px}
+ .home-sheet{top:45%;padding-top:8px;gap:5px}
+ .service-grid{gap:4px 5px}
+ .merchant{flex-basis:43px;height:43px}
+ .bottom-nav{flex-basis:64px;height:64px}
+ .bottom-nav button{height:62px}
+}
+
+/* Requested compact layout refinements (demo prototype only). */
+.account-summary{height:218px;margin-top:16px;padding:25px 10px}
+.summary-title{margin-bottom:31px}
+.home-orange{height:55%;min-height:360px}
+.home-sheet{top:55%;}
+@media(max-height:700px){
+  .home-orange{height:54%;min-height:340px}
+  .home-sheet{top:54%}
+  .account-summary{height:198px;margin-top:12px;padding-top:20px}
+}
+
+/* Keep all transfer fields above the recent-transactions panel. */
+.transfer-top{height:300px;padding:13px 9% 10px}
+.transfer-top label{font-size:17px;margin:0 0 7px}
+.transfer-top label:not(:first-child){margin-top:10px;margin-bottom:7px}
+.bank-select,.transfer-top input{height:54px;font-size:16px}
+.recent-sheet{height:calc(100% - 382px);min-height:0;padding:22px 24px 12px}
+.recent-sheet h2{margin-bottom:12px}
+.recent-item{height:66px;min-height:66px;gap:12px}
+.recent-avatar{width:38px;height:38px}
+.recent-meta b{font-size:14px}
+.recent-meta small{font-size:12px}
+.continue{height:48px;flex:0 0 48px;margin-top:12px;font-size:17px}
+@media(max-height:700px){
+  .transfer-top{height:280px;padding-top:10px}
+  .transfer-top label{font-size:16px;margin-bottom:5px}
+  .transfer-top label:not(:first-child){margin-top:7px;margin-bottom:5px}
+  .bank-select,.transfer-top input{height:48px}
+  .recent-sheet{height:calc(100% - 362px);padding-top:14px}
+  .recent-item{height:58px;min-height:58px}
+}
+
+/* Compact review page: no scrolling needed to see the complete form. */
+#review{overflow:hidden}
+#review .review-body{height:calc(100% - 82px);overflow:hidden;padding:8px 16px 10px}
+#review .review-card{height:48px;min-height:48px;margin-bottom:6px;padding:0 12px;font-size:13px}
+#review .review-card b{font-size:13px}
+#review .service-charge{height:58px;min-height:58px}
+#review .service-charge small{font-size:10px;color:#aaa;margin-top:3px}
+#review .note-heading{margin:10px 2px 6px;font-size:15px}
+#review .review-body textarea{height:40px;min-height:40px;padding:9px;font-size:14px}
+#review .amount-label{margin:7px 0 4px;font-size:12px}
+#review .amount-input{height:38px;font-size:15px}
+#review .primary{height:44px;margin-top:8px;font-size:17px}
+@media(max-height:700px){
+  #review .review-body{padding:5px 13px 6px}
+  #review .review-card{height:43px;min-height:43px;margin-bottom:4px}
+  #review .service-charge{height:54px;min-height:54px}
+  #review .note-heading{margin:6px 2px 4px}
+  #review .review-body textarea{height:34px;min-height:34px}
+  #review .amount-input{height:34px}
+  #review .primary{height:40px;margin-top:5px}
+}
+
+
+/* Reference-matched transaction actions and transfer review layout. */
+.transaction-detail-body{padding:72px 23px 20px}
+.detail-actions{left:22px;right:22px;bottom:30px;gap:12px}
+.detail-actions button{height:66px;display:flex;align-items:center;justify-content:center;gap:13px;border:0;border-radius:8px;background:#fff;box-shadow:0 3px 9px #00000018;color:#4b4849;font-size:16px;font-weight:500}
+.detail-actions button svg{width:38px;height:38px;fill:none;stroke:#dc984c;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#review{overflow:hidden;background:#f8f7f9}
+#review .review-body{height:calc(100% - 62px);overflow:hidden;padding:12px 15px 15px;display:flex;flex-direction:column;gap:0}
+#review .review-card{height:78px;min-height:78px;flex:none;margin:0 0 8px;padding:0 15px;border-radius:9px;background:#fff;box-shadow:0 3px 8px #00000019;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#484445}
+#review .review-card span{flex:1}
+#review .review-card b{max-width:58%;font-size:14px;font-weight:500;text-align:right;overflow-wrap:anywhere}
+#review .service-charge{height:86px;min-height:86px}
+#review .service-charge span{display:flex;flex-direction:column;gap:9px}
+#review .service-charge small{font-size:10px;color:#aaa;font-weight:400}
+#review .note-heading{height:52px;min-height:52px;display:flex;align-items:center;justify-content:space-between;margin:6px 2px 4px;font-size:16px}
+#review .note-heading button{border:0;background:none;color:#c99b7d;font-size:14px}
+#review .review-body textarea{height:72px;min-height:72px;flex:none;width:100%;border:1px solid #d5d2d3;border-radius:7px;padding:13px;font:15px Arial;background:transparent}
+#review .amount-label,#review .amount-input{display:none}
+#review .primary{height:58px;min-height:58px;flex:none;width:100%;border:0;border-radius:10px;background:#e99420;color:#633b14;font-size:19px;margin-top:auto}
+@media(max-height:740px){
+ #review .review-body{padding:8px 13px 10px}
+ #review .review-card{height:66px;min-height:66px;margin-bottom:6px;padding:0 12px;font-size:13px}
+ #review .review-card b{font-size:13px}
+ #review .service-charge{height:72px;min-height:72px}
+ #review .service-charge span{gap:5px}
+ #review .note-heading{height:40px;min-height:40px;margin:3px 2px}
+ #review .review-body textarea{height:56px;min-height:56px;padding:10px}
+ #review .primary{height:50px;min-height:50px;font-size:17px}
+}
+@media(max-height:680px){
+ #review .review-card{height:58px;min-height:58px;margin-bottom:5px}
+ #review .service-charge{height:64px;min-height:64px}
+ #review .note-heading{height:34px;min-height:34px}
+ #review .review-body textarea{height:48px;min-height:48px}
+ #review .primary{height:44px;min-height:44px}
+}
+
+
+/* Follow-up: keep the Amount row visible on Review and show PIN entries as asterisks. */
+#review .amount-review-card{display:flex!important;visibility:visible!important;flex:none!important;}
+.pin-dots i.filled{background:none!important;position:relative;}
+.pin-dots i.filled::after{content:"*";position:absolute;inset:0;display:grid;place-items:center;color:#686365;font:700 30px/1 Arial,sans-serif;}
+.auth-dots{gap:8px;margin:26px 0 8px;}
+.auth-dots i{width:36px;height:42px;display:grid;place-items:center;border:1px solid #d9a56d;border-radius:8px;background:transparent;color:#8a5726;font:700 25px/1 Arial,sans-serif;}
+.auth-dots i.filled{height:42px;background:transparent;border-color:#b87936;}
+.auth-dots i.filled::after{content:"*";}
+
+/* Amount entry step and exact requested brand orange. */
+:root{--orange:#F2AA00;--orange-deep:#F2AA00}
+.home-orange{background:linear-gradient(145deg,#F2AA00 0%,#F2AA00 100%)}
+.sub-header,.transfer-screen{background:#F2AA00}
+.merchant,.primary,.continue:not(:disabled),.amount-continue{background:#F2AA00!important}
+.amount-screen{background:#F2AA00;overflow:hidden}
+.amount-screen .sub-header{height:82px;background:#F2AA00}
+.amount-entry-body{height:calc(100% - 82px);position:relative;margin-top:-1px;border-radius:26px 26px 0 0;background:#f8f7f9;padding:58px 10% 24px;display:flex;flex-direction:column;align-items:stretch}
+.amount-entry-body>label{font-size:19px;color:#4d4a4b;margin:0 0 26px 0}
+.verified-name{height:62px;display:flex;align-items:center;background:#fff;border-radius:7px;box-shadow:0 3px 7px #00000016;padding:0 18px;font-size:17px;color:#555;margin:0 0 56px}
+.amount-entry-field{height:76px;display:flex;align-items:center;gap:25px;background:#fff;border-radius:8px;box-shadow:0 3px 7px #00000016;padding:0 20px;margin-top:-3px}
+.amount-entry-field b{font-size:17px;font-weight:600;color:#555}
+.amount-entry-field input{min-width:0;flex:1;height:100%;border:0;outline:0;background:transparent;font:18px Arial;color:#555}
+.amount-continue{height:62px;width:100%;border:1px solid #d4d0d2;border-radius:8px;color:#604318;font-size:20px;margin-top:auto;flex:none}
+@media(max-height:740px){.amount-entry-body{padding:42px 9% 22px}.verified-name{margin-bottom:42px}.amount-continue{height:56px}}
+
+/* Final reference details: login shortcuts, logout and QR shortcut. */
+.login-shortcuts{gap:2px;padding:5px 0 2px}
+.login-shortcuts button{min-width:0;border:0;background:transparent;color:#696467;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:3px 0;font:inherit}
+.login-shortcuts button svg{width:31px;height:31px;fill:none;stroke:#c58b4b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.login-shortcuts button small{font-size:11px;white-space:nowrap}
+.home-header .logout{width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.home-header .logout svg{width:30px;height:30px;fill:none;stroke:#633b16;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.merchant .qr-icon{width:38px;height:38px;fill:none;stroke:#633b16;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.service .service-svg{width:34px;height:34px}
+.service .symbol{height:36px;display:flex;align-items:center;justify-content:center;color:#d9914b}
+.service .symbol .tax,.service .symbol .fuel,.service .symbol .branch,.service .symbol .spin{color:#d9914b}
+.service .symbol .cardless{color:#d9914b}
+.service .symbol .credit{color:#d9914b}
+.transaction-nav{position:absolute!important;left:0!important;bottom:0!important;transform:none!important;width:100%!important;height:76px!important;margin:0!important;z-index:8}
+.transactions-screen{padding-bottom:76px!important;overflow:hidden}
+.transaction-list{height:calc(100% - 252px);overflow-y:auto;padding-bottom:12px}
+
+/* Transfer within BOA: dedicated three-step reference flow. */
+#boaFromAccount .accounts-body{min-height:calc(100% - 82px)}
+#boaFromAccount .boa-disclaimer{margin:12px 24px;color:#8b7c70;font-size:10px;text-align:center}
+#boaToAccount{background:var(--orange);overflow:hidden}
+.boa-to-top{height:305px;padding:55px 9% 25px;color:#603b17}
+.boa-to-top label{display:block;font-size:20px;margin:2px 0 36px}
+.boa-to-top input{width:100%;height:70px;border:0;border-radius:7px;background:#f7f6f8;padding:0 21px;color:#777;font-size:18px;outline:none}
+.boa-to-top input::placeholder{color:#8c898a}
+.boa-recent-sheet{height:calc(100% - 387px);min-height:0;padding:45px 30px 18px}
+.boa-recent-item{height:103px;flex:none}
+.boa-avatar{background:#fff;color:#d49a64;font-size:31px;overflow:hidden}.boa-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+.boa-recent-sheet .continue{margin-top:auto;flex:none}
+.boa-name-input{width:100%;border:0;outline:0;font:17px Arial,sans-serif}
+.boa-recipient-body .boa-name-input{margin-bottom:56px}
+.boa-recipient-body .amount-entry-field{margin-top:-3px}
+.boa-recipient-body .amount-continue:disabled{background:#f8f7f9!important;color:#898487;border-color:#d4d0d2}
+.boa-recipient-body .prototype-disclaimer{margin-top:10px;text-align:center;font-size:9px;color:#999}
+#transferAmount::-webkit-inner-spin-button,#transferAmount::-webkit-outer-spin-button,
+#boaTransferAmount::-webkit-inner-spin-button,#boaTransferAmount::-webkit-outer-spin-button{ -webkit-appearance:none;margin:0 }
+#transferAmount,#boaTransferAmount{-moz-appearance:textfield;appearance:textfield}
+@media(max-height:740px){.boa-to-top{height:260px;padding-top:35px}.boa-recent-sheet{height:calc(100% - 342px);padding-top:25px}.boa-recent-item{height:82px}.boa-recipient-body{padding-top:42px}.boa-recipient-body .boa-name-input{margin-bottom:42px}}
+#boaFromAccount .briefcase{width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none}
+#boaFromAccount .briefcase svg{width:32px;height:32px;fill:none;stroke:#d49a64;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Match the Other Bank Transfer AFLA SAVING account card to the BOA account card. */
+#accounts .briefcase{width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none}
+#accounts .briefcase svg{width:32px;height:32px;fill:none;stroke:#d49a64;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Login submit arrow becomes orange only after all six PIN digits are entered. */
+.keypad .pin-submit.pin-ready{background:#f2a900;color:#171717}
+.keypad .pin-submit:disabled{cursor:default;opacity:1}
+
+/* Keep the delete key inside its original bottom-left keypad cell. */
+.keypad button[data-action="delete"]{grid-column:1;grid-row:4;width:64px;height:58px;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;background:transparent;border:0;border-radius:50%;font-size:22px;font-weight:300;line-height:1;padding:0;margin:0;}
+/* Keep the submit key in the bottom-right cell with a slim centered arrow. */
+.keypad .pin-submit{grid-column:3;grid-row:4;width:64px;height:58px;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;font-size:23px;font-weight:300;line-height:1;padding:0;margin:0;}
+
+/* Sky-blue login progress indicator, centered between PIN dots and keypad. */
+.login-loading{width:27px;height:27px;box-sizing:border-box;border:3px solid #d8efff;border-top-color:#55b9ed;border-right-color:#55b9ed;border-radius:50%;margin:2px auto 3px;animation:loginSpin .75s linear infinite;flex:0 0 auto}
+.login-loading[hidden]{display:none}
+@keyframes loginSpin{to{transform:rotate(360deg)}}
+
+/* Bank of Abyssinia bilingual login branding: both lines use identical sizing. */
+.login-brand-names{display:flex;flex-direction:column;gap:5px;letter-spacing:0;color:#603b18}
+.login-brand-names b{font-size:18px;font-weight:700;line-height:1.2;white-space:nowrap}
+/* Lock the delete X to the center of the keypad's bottom-left cell. */
+#keypad{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+#keypad button[data-action="delete"]{grid-area:4 / 1 / 5 / 2;position:relative;inset:auto;place-self:center;transform:none;box-sizing:border-box;width:64px;height:58px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;line-height:1}
+
+
+/* Match the login keypad controls and shortcut row to the supplied BOA reference. */
+.login-shortcuts{color:#373437}
+.login-shortcuts button{color:#373437}
+.login-shortcuts button svg{width:34px;height:34px;stroke:#242124;stroke-width:1.8}
+.login-shortcuts button small{color:#373437;font-size:11px}
+#keypad button[data-action="delete"]{width:64px;height:58px;background:transparent}
+#keypad .pin-delete-icon{width:44px;height:32px;display:block;fill:none;stroke:#292629;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#keypad .pin-submit{width:64px;height:64px;border-radius:50%;background:#e3e1e3;color:#aaa6aa}
+#keypad .pin-submit .pin-submit-icon{width:29px;height:29px;display:block;fill:none;stroke:#aaa6aa;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#keypad .pin-submit.pin-ready{background:#f2a900;color:#171717}
+#keypad .pin-submit.pin-ready .pin-submit-icon{stroke:#171717}
+
+
+/* Refine the login shortcut exchange symbol into balanced circular arrows. */
+.login-shortcuts button svg{stroke:#242124;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.login-shortcuts button:nth-child(2) svg{width:34px;height:34px}
+/* Reduce the delete and continue controls while keeping each centered in its keypad cell. */
+#keypad button[data-action="delete"]{width:48px;height:48px}
+#keypad .pin-delete-icon{width:30px;height:22px;stroke-width:1.9}
+#keypad .pin-submit{width:48px;height:48px}
+#keypad .pin-submit .pin-submit-icon{width:21px;height:21px;stroke-width:1.7}
+
+/* Raise the white login surface and reduce the yellow header, with a soft curved top edge. */
+.login-orange{height:24%;min-height:170px;flex:0 0 24%;}
+.login-panel{position:relative;z-index:1;margin-top:-34px;border-radius:42px 42px 0 0;padding-top:24px;}
+@media(max-height:700px){
+  .login-orange{height:23%;min-height:150px;flex-basis:23%;}
+  .login-panel{margin-top:-30px;border-radius:38px 38px 0 0;}
+}
+
+/* Device biometric login */
+.biometric-login{align-self:flex-end;margin:0 9% 2px 0;padding:3px 7px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#292629;font:500 11px/1.2 Arial,sans-serif;border-radius:18px;cursor:pointer}
+.biometric-login svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.biometric-login:active{background:#e9e6e8}
+.biometric-login:disabled{opacity:.55}
+
+/* Recipient QR camera scanner */
+.qr-scanner{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}.qr-scanner[hidden]{display:none}.qr-scanner-card{width:min(100%,390px);background:#fff;border-radius:22px;padding:20px;color:#242124}.qr-scanner-head{display:flex;align-items:center;justify-content:space-between;font-size:18px}.qr-scanner-head button{border:0;background:#f1f1f1;border-radius:50%;width:34px;height:34px;font-size:25px;line-height:1;color:#222}.qr-scanner-card p{font-size:13px;color:#686868;line-height:1.45}.qr-camera-frame{position:relative;width:100%;aspect-ratio:1/1;background:#111;border-radius:16px;overflow:hidden}.qr-camera-frame video{width:100%;height:100%;object-fit:cover}.qr-scan-line{position:absolute;left:8%;right:8%;top:50%;height:2px;background:#65bdf4;box-shadow:0 0 10px #65bdf4;animation:qrSweep 1.8s ease-in-out infinite}@keyframes qrSweep{0%,100%{transform:translateY(-85px)}50%{transform:translateY(85px)}}.qr-scan-status{min-height:18px;margin-bottom:0}
+
+/* Home balance card: wider, shorter, and raised; remove the prototype label above it. */
+.home-screen .total-balance{padding-top:2px}
+.home-screen .account-summary{width:92%;height:158px;margin:8px auto 0;padding:17px 10px}
+.home-screen .summary-title{margin-bottom:19px}
+.home-screen .summary-amount{margin-bottom:18px}
+
+/* Match the home header flower to the white login flower; lift the account card. */
+.home-header .boa-mark{background:transparent;border-radius:0;object-fit:contain}
+.home-screen .account-summary{margin-top:0}
+
+/* Lift only the Account Balance card; leave the Total Balance area untouched. */
+.home-screen .account-summary{transform:translateY(-12px)}
+/* Make the balance visibility eye black. */
+.home-screen #eyeBtn{color:#000!important}
+.home-screen #eyeBtn svg{stroke:#000!important}
+.home-screen #eyeBtn svg path,.home-screen #eyeBtn svg circle{stroke:#000!important}
+
+/* Latest home layout refinements requested: restore card position, soften balance type, raise services sheet. */
+.home-screen .account-summary{transform:none}
+.home-screen .total-line{font-size:20px}
+.home-screen .total-line b{font-size:19px;letter-spacing:2px}
+.home-screen .total-line button{color:#000!important}
+.home-screen .total-line button svg,
+.home-screen .total-line button svg path,
+.home-screen .total-line button svg circle{stroke:#000!important}
+.home-screen .home-sheet{top:46%}
+
+/* Home dashboard: narrower account card and smaller, bold balance labels/values. */
+.home-screen .account-summary{width:84%}
+.home-screen .total-balance h1{font-size:21px;font-weight:700}
+.home-screen .total-line{font-size:17px;font-weight:700}
+.home-screen .total-line b{font-size:17px;font-weight:700;letter-spacing:1.5px}
+.home-screen .summary-title{font-size:18px;font-weight:700}
+.home-screen .summary-amount{font-size:17px;font-weight:700}
+.home-screen .summary-amount b{font-size:17px;font-weight:700;letter-spacing:1.5px}
+.home-screen .summary-number{font-size:15px;font-weight:700}
+.home-screen .total-line span,.home-screen .summary-amount,.home-screen .summary-number{font-weight:700}
+
+/* Subtle geometric flower-pattern band, matching the reference dashboard. */
+.home-screen .total-line span{transform:translateY(-5px)}
+.home-screen .ornament{height:48px;width:100%;margin:5px auto 0;display:flex;align-items:center;justify-content:center;opacity:.42;position:relative;z-index:1;pointer-events:none}
+.home-screen .flower-pattern{width:100%;height:100%;display:block;overflow:hidden}
+
+
+/* Main home menu panel tuned to the supplied BOA dashboard reference. */
+.home-screen .home-sheet{
+  top:41.5%;
+  border-radius:43px 43px 0 0;
+  padding:18px 12px 0;
+  gap:8px;
+}
+.home-screen .service-grid{
+  gap:8px 8px;
+}
+@media(max-height:700px){
+  .home-screen .home-sheet{top:41.5%;padding-top:13px;gap:6px}
+  .home-screen .service-grid{gap:5px 6px}
+}
+
+/* Home dashboard now follows the supplied BOA reference: four columns, three rows. */
+.home-screen .home-orange{height:50%;min-height:350px}
+.home-screen .home-sheet{top:42%;padding:22px 13px 0;border-radius:42px 42px 0 0;gap:10px;overflow:hidden!important}
+.home-screen .service-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px 9px}
+.home-screen .service{border:1px solid #eeebed;border-radius:13px;background:#fbfafb;box-shadow:0 3px 5px #00000020;padding:7px 3px 8px;gap:7px;font-size:11px;line-height:1.25;color:#4e4a4c}
+.home-screen .service .symbol{height:42px;display:flex;align-items:center;justify-content:center;color:#d89550}
+.home-screen .service-svg{width:34px;height:34px;stroke-width:1.65}
+.home-screen .service.telebirr .symbol,.home-screen .service:nth-child(3) .symbol{color:#326f9f}
+.home-screen .service:nth-child(4) .symbol{color:#df994e}
+.home-screen .service:nth-child(7) .symbol{color:#d89550}
+.home-screen .service:nth-child(9) .symbol{color:#9b9a61}
+.home-screen .merchant{flex:0 0 54px;height:54px;width:82%;margin:8px auto 0;border-radius:11px;background:#e99120;color:#68431f;gap:20px;font-size:19px;box-shadow:0 2px 4px #00000016}
+.home-screen .qr-icon{width:34px;height:34px;stroke:currentColor;stroke-width:2.4;fill:none}
+.home-screen .bottom-nav{flex:0 0 76px;height:76px;margin-top:8px}
+.home-screen .bottom-nav button{height:74px;font-size:12px}
+@media(max-height:700px){
+ .home-screen .home-sheet{top:42%;padding-top:14px;gap:6px}
+ .home-screen .service-grid{gap:6px 6px}
+ .home-screen .service{gap:4px;font-size:10px}
+ .home-screen .merchant{flex-basis:45px;height:45px;margin-top:4px}
+ .home-screen .bottom-nav{flex-basis:64px;height:64px}
+}
+
+/* User-provided brand marks for Telebirr and Ethiopian Airlines service tiles. */
+.home-screen .service .service-logo{display:block;object-fit:contain;width:42px;height:42px;background:transparent}
+.home-screen .service .telebirr-logo{width:42px;height:42px}
+.home-screen .service .eticket-logo{width:47px;height:42px}
+
+.service .custom-service-logo{width:36px;height:36px;object-fit:contain;display:block;background:transparent}
+
+/* Supplied reference icons for Spin to Win and Card Management. */
+.service .reference-service-logo{width:68px;height:68px;object-fit:contain;display:block}
+/* Demo payment processing state shown for three seconds after PIN approval. */
+.payment-processing{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;color:#4b4038}
+.payment-processing[hidden]{display:none}
+.payment-spinner{width:48px;height:48px;border:4px solid #f4dfc4;border-top-color:#e99420;border-right-color:#e99420;border-radius:50%;animation:paymentSpin .8s linear infinite}
+@keyframes paymentSpin{to{transform:rotate(360deg)}}
+.payment-processing b{font-size:17px}.payment-processing span{font-size:13px;color:#8a817b}
+.receipt-qr img{width:100%;height:100%;object-fit:contain;display:block}
+
+
+/* Disable browser pull-to-refresh; scrolling remains available inside app screens. */
+html,body{overscroll-behavior-y:none;overscroll-behavior:none}
+.device,.screen{overscroll-behavior-y:contain}
+.history-gate,.history-loading{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#716b6d;gap:12px}
+.history-gate b,.history-loading b{font-size:16px;color:#514b4d}
+.history-gate p{font-size:13px;line-height:1.5;max-width:250px;margin:0}
+.history-gate small,.history-loading small{font-size:12px;color:#999}
+.history-spinner{width:38px;height:38px;border:4px solid #eadfd5;border-top-color:#c88f57;border-radius:50%;animation:historySpin .75s linear infinite}
+@keyframes historySpin{to{transform:rotate(360deg)}}
+
+/* Final polish: keep the PIN processing indicator centered in the full app viewport. */
+.auth-overlay{align-items:center!important}
+.payment-processing{position:absolute;inset:0;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.48);color:#fff;z-index:2}
+.payment-processing b{color:#fff}
+.payment-processing span{color:#eee}
+
+/* Acknowledgement receipt is a fixed, compact screen; all receipt details remain visible. */
+#success{overflow:hidden!important;display:none;flex-direction:column}
+#success.active{display:flex}
+#success .sub-header{flex:0 0 54px;min-height:54px}
+#success .success-body{flex:1;min-height:0;overflow:hidden;padding:2px clamp(12px,4vw,22px) 5px;display:flex;flex-direction:column;justify-content:flex-start}
+#success .success-check{width:32px;height:32px;line-height:32px;font-size:26px;flex:0 0 32px;margin:0 auto 2px}
+#success .success-body h2{font-size:16px;margin:0 0 6px;flex:0 0 auto}
+#success .receipt-row{min-height:0;margin:0 0 2px;gap:6px;font-size:clamp(9px,2.7vw,11px);line-height:1.12;flex:0 0 auto}
+#success .receipt-row span{max-width:46%}
+#success .receipt-row b{max-width:54%;overflow-wrap:anywhere}
+#success .receipt-qr{width:clamp(54px,13vh,82px);height:clamp(54px,13vh,82px);margin:5px auto 1px;flex:0 0 auto}
+#success .qr-caption{font-size:10px;margin:1px 0 4px;flex:0 0 auto}
+#success .receipt-actions{gap:7px;flex:0 0 34px}
+#success .receipt-actions button{height:34px;font-size:12px}
+#success .receipt-actions svg{width:18px;height:18px}
+#success .success-body>.primary{height:36px;min-height:36px;font-size:14px;margin:4px 0 0;border-radius:7px;flex:0 0 auto}
+#success .new-transfer{margin-top:3px!important}
+#success .prototype-disclaimer{font-size:7px;line-height:1;margin:3px 0 0;flex:0 0 auto}
+@media(max-height:700px){#success .receipt-row{font-size:9px;margin-bottom:1px}#success .receipt-qr{width:52px;height:52px;margin-top:2px}#success .success-body h2{margin-bottom:3px}#success .receipt-actions{flex-basis:30px}#success .receipt-actions button{height:30px}#success .success-body>.primary{height:31px;min-height:31px;margin-top:2px}}
+/* Keep the authorization keypad anchored as before; only its processing state fills and centers. */
+.auth-overlay{align-items:flex-end!important}
+
+/* Acknowledgement fills the usable phone screen and distributes content vertically. */
+#success{height:100%;height:100dvh;min-height:0;overflow:hidden!important;display:none;flex-direction:column}
+#success.active{display:flex!important}
+#success .sub-header{height:clamp(58px,8.5dvh,82px);min-height:clamp(58px,8.5dvh,82px);flex:0 0 clamp(58px,8.5dvh,82px)}
+#success .success-body{flex:1 1 auto;min-height:0;height:calc(100% - clamp(58px,8.5dvh,82px));overflow:hidden;padding:clamp(5px,1.2dvh,12px) clamp(14px,4vw,22px) clamp(7px,1.5dvh,14px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(2px,.55dvh,7px)}
+#success .success-check{width:clamp(34px,5.5dvh,48px);height:clamp(34px,5.5dvh,48px);line-height:clamp(34px,5.5dvh,48px);font-size:clamp(27px,4.4dvh,38px);flex:0 0 auto;margin:0 auto}
+#success .success-body h2{text-align:center;font-size:clamp(15px,2.5dvh,20px);margin:0;flex:0 0 auto}
+#success .receipt-row{min-height:0;flex:1 1 0;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(9px,1.65dvh,13px);line-height:1.1;margin:0}
+#success .receipt-row span{max-width:48%;color:#454142}
+#success .receipt-row b{max-width:52%;text-align:right;overflow-wrap:anywhere;font-weight:600}
+#success .receipt-qr{width:clamp(56px,10dvh,92px);height:clamp(56px,10dvh,92px);margin:0 auto;flex:0 0 auto}
+#success .qr-caption{font-size:clamp(10px,1.7dvh,13px);margin:0;text-align:center;flex:0 0 auto}
+#success .receipt-actions{display:flex;gap:8px;flex:0 0 clamp(34px,5.4dvh,48px)}
+#success .receipt-actions button{height:100%;font-size:clamp(11px,1.9dvh,15px)}
+#success .success-body>.primary{height:clamp(38px,7dvh,61px);min-height:clamp(38px,7dvh,61px);font-size:clamp(14px,2.4dvh,20px);margin:0;flex:0 0 auto}
+#success .prototype-disclaimer{font-size:clamp(7px,1.15dvh,9px);line-height:1.1;margin:0;text-align:center;flex:0 0 auto}
+
+/* PIN success delay: spinner only, centered over the full screen. */
+#paymentProcessing{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.48);z-index:40}
+#paymentProcessing[hidden]{display:none!important}
+#paymentProcessing .payment-spinner{width:52px;height:52px;border-width:4px}
+#paymentProcessing b,#paymentProcessing span{display:none!important}
+@media(max-height:700px){#success .success-body{gap:2px;padding-top:4px;padding-bottom:5px}#success .receipt-row{font-size:9px}#success .receipt-qr{width:52px;height:52px}#success .success-check{width:30px;height:30px;line-height:30px}}
+.bank-option .bank-icon-image{width:36px;height:36px;object-fit:contain;display:block;flex:0 0 36px;background:transparent}
+.bank-option{gap:25px}
+/* Align the select-bank dropdown chevron naturally, slightly above its text baseline. */
+.bank-select > span{display:inline-block;position:relative;top:-3px;line-height:1;vertical-align:middle;font-size:22px;font-weight:500}
+
+/* Use the supplied gold bank emblem in other-bank recent recipients. */
+.other-bank-avatar{background:transparent;border-radius:0;overflow:visible}
+.other-bank-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+/* Match the select-bank chevron to the right-facing chevron used in recent rows. */
+.bank-select > span{display:inline-block;position:relative;top:-2px;line-height:1;font-size:28px;font-weight:500;color:#777}
+
+/* Use the exact supplied M-PESA and other-bank card artwork on the dashboard. */
+.home-screen .service.service-photo-tile{padding:0!important;gap:0!important;overflow:hidden;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:12px!important;}
+.home-screen .service.service-photo-tile img{display:block;width:100%;height:100%;min-height:0;object-fit:fill;border-radius:12px;}
+/* The bank picker uses the supplied gold building symbol, not the generic chess-like mark. */
+.bank-option .bank-icon-image{width:36px;height:36px;object-fit:contain;display:block;flex:0 0 36px;background:transparent;}
+
+/* Keep M-PESA and other-bank tiles the same size and white card style as Telebirr. */
+.home-screen .service.service-photo-tile{
+  height:auto!important;
+  min-height:0;
+  padding:7px 3px 8px!important;
+  gap:0!important;
+  border:1px solid #eeebed!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  box-shadow:0 3px 5px #00000020!important;
+  overflow:hidden;
+}
+.home-screen .service.service-photo-tile img{
+  width:100%;height:100%;min-height:0;
+  object-fit:contain;
+  border-radius:0;
+  background:#fff;
+}
+
+/* Keep M-PESA and Other Bank Transfer in normal single service-card slots,
+   matching the size of the Telebirr tile instead of stretching across the row. */
+.home-screen .service-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.home-screen .service-grid .service-photo-tile{grid-column:auto;min-width:0;width:100%;height:100%;}
+.home-screen .service.service-photo-tile img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;}
+/* The PIN confirmation turns BOA orange only after all six digits are entered. */
+.auth-continue:disabled{background:#fff;color:#777;border-color:#ddd;opacity:1;}
+.auth-continue.pin-ready{background:var(--orange);border-color:var(--orange);color:#59350f;}
+
+/* Public QR receipt verification page */
+.verify-screen{background:#f7f6f8;color:#383333}
+.verify-content{padding:22px 22px 34px;max-width:520px;margin:0 auto}
+.verify-mark{width:54px;height:54px;border-radius:50%;background:#18c76a;color:white;font-size:38px;line-height:54px;text-align:center;margin:8px auto 10px}
+.verify-content h1{text-align:center;font-size:22px;margin:0 0 7px}
+.verify-demo-label{text-align:center;color:#a15d00;font-size:10px;font-weight:700;letter-spacing:1px;margin:0 0 17px}
+.verify-status{text-align:center;background:#fff3dc;color:#8a5700;border-radius:8px;padding:11px;margin-bottom:18px;font-size:14px;font-weight:700}
+.verify-row{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #e5e1e1;font-size:13px;padding:9px 0}
+.verify-row span{color:#777;flex:1}.verify-row b{text-align:right;max-width:60%;overflow-wrap:anywhere;color:#383333}
+.verify-footnote{font-size:11px;line-height:1.5;color:#777;margin-top:22px;background:#fff;padding:13px;border-radius:8px}
